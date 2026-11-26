@@ -6,112 +6,82 @@
   <title>Спред-Лаборатория | парный трейдинг</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: #0d1117;
-      color: #e6edf3;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      padding: 24px 16px;
+      background: #0d1117; color: #e6edf3; min-height: 100vh;
+      display: flex; justify-content: center; padding: 24px 16px;
     }
-
-    .card {
-      max-width: 520px;
-      width: 100%;
-    }
-
+    .card { max-width: 520px; width: 100%; }
     .logo {
-      width: 64px;
-      height: 64px;
-      border-radius: 16px;
+      width: 64px; height: 64px; border-radius: 16px;
       background: linear-gradient(135deg, #1a3a5c, #0ea5e9);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 30px;
-      margin-bottom: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 30px; margin-bottom: 16px;
     }
-
-    h1 {
-      font-size: 26px;
-      font-weight: 700;
-      margin-bottom: 6px;
+    h1 { font-size: 26px; font-weight: 700; margin-bottom: 6px; }
+    .subtitle { color: #8b949e; font-size: 14px; margin-bottom: 28px; }
+    h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: #58a6ff; margin-bottom: 12px; }
+    .report {
+      background: #161b22; border: 1px solid #21262d;
+      border-radius: 12px; padding: 16px; margin-bottom: 28px;
     }
-
-    .subtitle {
-      color: #8b949e;
-      font-size: 14px;
-      margin-bottom: 28px;
+    .report .tag { font-size: 11px; color: #484f58; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 10px; }
+    .report .row { font-size: 15px; margin-bottom: 6px; }
+    .report .gsr { font-size: 19px; font-weight: 700; color: #7ee787; font-family: monospace; margin: 10px 0 6px; }
+    .report .verdict { color: #e6edf3; font-size: 14px; }
+    .report .src { font-size: 11px; color: #484f58; margin-top: 10px; }
+    .report .live { color: #7ee787; }
+    details {
+      background: #161b22; border: 1px solid #21262d;
+      border-radius: 12px; padding: 12px 16px; margin-bottom: 28px;
     }
-
-    h2 {
-      font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #58a6ff;
-      margin-bottom: 12px;
-    }
-
+    details summary { cursor: pointer; font-weight: 600; font-size: 15px; color: #58a6ff; }
+    details p { color: #8b949e; font-size: 14px; line-height: 1.55; margin-top: 10px; }
+    details p + p { margin-top: 8px; }
     .command {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      background: #161b22;
-      border: 1px solid #21262d;
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 10px;
+      display: flex; align-items: flex-start; gap: 12px;
+      background: #161b22; border: 1px solid #21262d;
+      border-radius: 12px; padding: 14px 16px; margin-bottom: 10px;
     }
-
-    .command b {
-      color: #7ee787;
-      font-family: monospace;
-      font-size: 15px;
-      white-space: nowrap;
-    }
-
-    .command span {
-      color: #8b949e;
-      font-size: 14px;
-    }
-
+    .command b { color: #7ee787; font-family: monospace; font-size: 15px; white-space: nowrap; }
+    .command span { color: #8b949e; font-size: 14px; }
     .btn {
-      display: block;
-      text-align: center;
-      text-decoration: none;
+      display: block; text-align: center; text-decoration: none;
       background: linear-gradient(135deg, #2688eb, #0ea5e9);
-      color: #ffffff;
-      font-weight: 600;
-      font-size: 16px;
-      padding: 16px;
-      border-radius: 12px;
-      margin-top: 24px;
+      color: #ffffff; font-weight: 600; font-size: 16px;
+      padding: 16px; border-radius: 12px; margin-top: 24px;
       transition: opacity 0.2s;
     }
-
     .btn:active { opacity: 0.85; }
-
-    .note {
-      text-align: center;
-      color: #484f58;
-      font-size: 12px;
-      margin-top: 18px;
-    }
+    .note { text-align: center; color: #484f58; font-size: 12px; margin-top: 18px; }
   </style>
 </head>
 <body>
   <div class="card">
     <div class="logo">🐝</div>
     <h1>Спред-Лаборатория</h1>
-    <p class="subtitle">Аналитика спредов для арбитража: расчёт разницы цен между инструментами (золото, серебро, валюты) по данным Москвы</p>
+    <p class="subtitle">Аналитика спредов для парного трейдинга: золото, серебро, валюты. Показываем наблюдения — z-скор, отклонения, историю. Решение всегда за тобой, это не рекомендации.</p>
+
+    <div class="report" id="report">
+      <div class="tag">Текущий спред — золото/серебро <span class="live">· обновляется каждые 60 с</span></div>
+      <div class="row">Золото: <b id="gold">загрузка…</b></div>
+      <div class="row">Серебро: <b id="silver">загрузка…</b></div>
+      <div class="gsr" id="gsr">GSR = …</div>
+      <div class="verdict" id="verdict">Считаем среднее и СКО за 60 торговых дней…</div>
+      <div class="src" id="src">Данные: фьючерсы Мосбиржи GLDRUBF / SLVRUBF</div>
+    </div>
+
+    <details>
+      <summary>Что такое спред?</summary>
+      <p><b>Спред</b> — разница в цене между двумя связанными инструментами, например золотом и серебром. Обычно она держится в привычном коридоре.</p>
+      <p>Когда спред <b>отклоняется от нормы</b>, один актив дёшев относительно другого. Парный трейдинг — купить дешёвую сторону и продать дорогую, а когда соотношение вернётся — закрыть обе ноги с прибылью, независимо от того, куда пошёл сам рынок.</p>
+      <p><b>z-скор</b> — насколько сильно текущее отклонение нетипично: чем дальше от нуля, тем сильнее растянут спред.</p>
+    </details>
 
     <h2>Команды бота</h2>
-
     <div class="command">
       <b>/start</b>
-      <span>— запустить бота и открыть главное меню</span>
+      <span>— запустить бота и получить готовые спреды</span>
     </div>
     <div class="command">
       <b>/spread</b>
@@ -119,12 +89,12 @@
     </div>
     <div class="command">
       <b>/help</b>
-      <span>— справка по всем командам</span>
+      <span>— справка и полный дисклеймер</span>
     </div>
 
     <a class="btn" href="https://vk.me/club243501030" target="_blank" rel="noopener">Открыть чат с ботом</a>
 
-    <p class="note">Спред-Лаборатория | парный трейдинг</p>
+    <p class="note">Спред-Лаборатория | парный трейдинг<br>Аналитика — это наблюдения, не финансовый совет.</p>
   </div>
 
   <!-- VK Bridge: обязательно для работы мини-приложения внутри VK -->
@@ -134,6 +104,75 @@
       vkBridge.subscribe(function () {});
       vkBridge.send("VKWebAppInit");
     }
+  </script>
+  <script>
+    (function () {
+      var WINDOW = 60; // окно z-скор в торговых днях
+      var TICKERS = ["GLDRUBF", "SLVRUBF"];
+
+      function fmt(n, digits) {
+        return n.toLocaleString("ru-RU", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+      }
+
+      function fetchSeries(ticker, days) {
+        var from = new Date(Date.now() - days * 86400000).toISOString().slice(0, 10);
+        var url = "https://iss.moex.com/iss/engines/futures/markets/forts/securities/" +
+                  ticker + "/candles.json?interval=24&from=" + from;
+        return fetch(url).then(function (r) { return r.json(); }).then(function (data) {
+          var cols = data.candles.columns;
+          var iEnd = cols.indexOf("end"), iClose = cols.indexOf("close");
+          var out = [];
+          data.candles.data.forEach(function (row) {
+            if (row[iClose] != null) out.push([row[iEnd].slice(0, 10), row[iClose]]);
+          });
+          return out;
+        });
+      }
+
+      function render(gold, silver, gsr, z, mean, lastDate) {
+        document.getElementById("gold").textContent = fmt(gold, 2) + " \u20bd/\u0433";
+        document.getElementById("silver").textContent = fmt(silver, 2) + " \u20bd/\u0433";
+        document.getElementById("gsr").textContent = "GSR = " + fmt(gsr, 1);
+        var verdict;
+        if (z <= -1) verdict = "z = " + z.toFixed(2) + " — золото дешёвое относительно серебра";
+        else if (z >= 1) verdict = "z = " + z.toFixed(2) + " — серебро дешёвое относительно золота";
+        else verdict = "z = " + z.toFixed(2) + " — нейтрально, спред в норме (среднее " + fmt(mean, 1) + ")";
+        document.getElementById("verdict").textContent = verdict;
+        document.getElementById("src").textContent =
+          "Данные: фьючерсы Мосбиржи GLDRUBF / SLVRUBF · последняя свеча " + lastDate +
+          " · аналитика — наблюдения, не финансовый совет";
+        console.log("spread-lab: обновлено", { gold: gold, silver: silver, gsr: gsr, z: z, mean: mean });
+      }
+
+      function showError(msg) {
+        document.getElementById("verdict").textContent = "Данные недоступны" + (msg ? ": " + msg : "");
+        console.warn("spread-lab:", msg || "ошибка загрузки");
+      }
+
+      function update() {
+        Promise.all([
+          fetchSeries("GLDRUBF", WINDOW + 90),
+          fetchSeries("SLVRUBF", WINDOW + 90)
+        ]).then(function (res) {
+          var d1 = {}, d2 = {};
+          res[0].forEach(function (p) { d1[p[0]] = p[1]; });
+          res[1].forEach(function (p) { d2[p[0]] = p[1]; });
+          var dates = Object.keys(d1).filter(function (d) { return d2[d]; }).sort();
+          if (dates.length < 10) { showError("мало торговых дней: " + dates.length); return; }
+          var ratios = dates.map(function (d) { return d1[d] / d2[d]; });
+          var hist = ratios.slice(-WINDOW);
+          var cur = ratios[ratios.length - 1];
+          var mean = hist.reduce(function (a, b) { return a + b; }, 0) / hist.length;
+          var variance = hist.reduce(function (a, b) { return a + (b - mean) * (b - mean); }, 0) / (hist.length - 1);
+          var std = Math.sqrt(variance);
+          var z = std ? (cur - mean) / std : 0;
+          render(d1[dates[dates.length - 1]], d2[dates[dates.length - 1]], cur, z, mean, dates[dates.length - 1]);
+        }).catch(function (e) { showError(e && e.message); });
+      }
+
+      update();
+      setInterval(update, 60000);
+    })();
   </script>
 </body>
 </html>
