@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Спред-Лаборатория</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: #19191a; color: #e8e8e8;
+    min-height: 100vh; display: flex; justify-content: center;
+  }
+  .card {
+    max-width: 560px; width: 100%; padding: 28px 20px 48px;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 6px;
+  }
+  .logo .dot {
+    width: 44px; height: 44px; border-radius: 12px; flex: none;
+    background: linear-gradient(135deg, #4a90d9, #7b5cd6);
+    display: flex; align-items: center; justify-content: center; font-size: 22px;
+  }
+  h1 { font-size: 26px; font-weight: 700; }
+  .tagline { color: #9d9da4; font-size: 14px; margin: 10px 0 22px; line-height: 1.45; }
+  .section-title {
+    font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+    color: #8a8a92; margin: 22px 0 10px;
+  }
+  .cmd {
+    background: #232325; border: 1px solid #2e2e31; border-radius: 12px;
+    padding: 12px 14px; margin-bottom: 8px; font-size: 15px; line-height: 1.4;
+  }
+  .cmd b { color: #79b8ff; font-weight: 600; }
+  .cmd span { color: #9d9da4; font-size: 13.5px; display: block; margin-top: 3px; }
+  .cta {
+    display: block; text-align: center; text-decoration: none;
+    background: #4a90d9; color: #fff; font-weight: 600; font-size: 16px;
+    padding: 15px 18px; border-radius: 12px; margin-top: 26px;
+  }
+  .cta:active { opacity: .85; }
+  .hint { color: #77777e; font-size: 13px; text-align: center; margin-top: 14px; line-height: 1.5; }
+  .footer { color: #5b5b61; font-size: 12px; text-align: center; margin-top: 30px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">
+    <div class="dot">&#128200;</div>
+    <h1>Спред-Лаборатория</h1>
+  </div>
+  <p class="tagline">Парный трейдинг: скринер коинтегрированных пар, спреды МосБиржи и форекса, бэктест и аудит связок нейросетью.</p>
+
+  <div class="section-title">Что умеет бот</div>
+  <div class="cmd"><b>связка</b><span>сборка спреда: «+SBER -GAZP» одной строкой, выравнивание по лотам</span></div>
+  <div class="cmd"><b>пары</b><span>скринер коинтегрированных пар МосБиржи</span></div>
+  <div class="cmd"><b>цена SBER</b><span>цена и свечи по любому тикеру МосБиржи</span></div>
+  <div class="cmd"><b>бэктест 90</b><span>проверка связки за 90 дней по дневным свечам</span></div>
+  <div class="cmd"><b>ау-аг</b><span>аудит связки нейросетью: риски, сценарии, сильные стороны</span></div>
+  <div class="cmd"><b>GSR</b><span>мониторинг золото/серебро с алертами по вашим порогам</span></div>
+
+  <a class="cta" href="https://vk.me/club243501030">Открыть чат с ботом</a>
+  <p class="hint">Откроется чат с ботом «Спред-Лаборатория».<br>Нажми «Начать» — появится меню со всеми кнопками.</p>
+
+  <div class="footer">Спред-Лаборатория · не является индивидуальной инвестиционной рекомендацией</div>
+</div>
+</body>
+</html>
