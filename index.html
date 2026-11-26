@@ -1,70 +1,139 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Спред-Лаборатория</title>
-<style>
-  :root { color-scheme: dark; }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
-    background: #19191a; color: #e8e8e8;
-    min-height: 100vh; display: flex; justify-content: center;
-  }
-  .card {
-    max-width: 560px; width: 100%; padding: 28px 20px 48px;
-  }
-  .logo {
-    display: flex; align-items: center; gap: 12px; margin-bottom: 6px;
-  }
-  .logo .dot {
-    width: 44px; height: 44px; border-radius: 12px; flex: none;
-    background: linear-gradient(135deg, #4a90d9, #7b5cd6);
-    display: flex; align-items: center; justify-content: center; font-size: 22px;
-  }
-  h1 { font-size: 26px; font-weight: 700; }
-  .tagline { color: #9d9da4; font-size: 14px; margin: 10px 0 22px; line-height: 1.45; }
-  .section-title {
-    font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
-    color: #8a8a92; margin: 22px 0 10px;
-  }
-  .cmd {
-    background: #232325; border: 1px solid #2e2e31; border-radius: 12px;
-    padding: 12px 14px; margin-bottom: 8px; font-size: 15px; line-height: 1.4;
-  }
-  .cmd b { color: #79b8ff; font-weight: 600; }
-  .cmd span { color: #9d9da4; font-size: 13.5px; display: block; margin-top: 3px; }
-  .cta {
-    display: block; text-align: center; text-decoration: none;
-    background: #4a90d9; color: #fff; font-weight: 600; font-size: 16px;
-    padding: 15px 18px; border-radius: 12px; margin-top: 26px;
-  }
-  .cta:active { opacity: .85; }
-  .hint { color: #77777e; font-size: 13px; text-align: center; margin-top: 14px; line-height: 1.5; }
-  .footer { color: #5b5b61; font-size: 12px; text-align: center; margin-top: 30px; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Спред-Лаборатория | парный трейдинг</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .card {
+      max-width: 520px;
+      width: 100%;
+    }
+
+    .logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #1a3a5c, #0ea5e9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: #8b949e;
+      font-size: 14px;
+      margin-bottom: 28px;
+    }
+
+    h2 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #58a6ff;
+      margin-bottom: 12px;
+    }
+
+    .command {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    .command b {
+      color: #7ee787;
+      font-family: monospace;
+      font-size: 15px;
+      white-space: nowrap;
+    }
+
+    .command span {
+      color: #8b949e;
+      font-size: 14px;
+    }
+
+    .btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: linear-gradient(135deg, #2688eb, #0ea5e9);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      margin-top: 24px;
+      transition: opacity 0.2s;
+    }
+
+    .btn:active { opacity: 0.85; }
+
+    .note {
+      text-align: center;
+      color: #484f58;
+      font-size: 12px;
+      margin-top: 18px;
+    }
+  </style>
 </head>
 <body>
-<div class="card">
-  <div class="logo">
-    <div class="dot">&#128200;</div>
+  <div class="card">
+    <div class="logo">🐝</div>
     <h1>Спред-Лаборатория</h1>
+    <p class="subtitle">Аналитика спредов для арбитража: расчёт разницы цен между инструментами (золото, серебро, валюты) по данным Москвы</p>
+
+    <h2>Команды бота</h2>
+
+    <div class="command">
+      <b>/start</b>
+      <span>— запустить бота и открыть главное меню</span>
+    </div>
+    <div class="command">
+      <b>/spread</b>
+      <span>— текущие спреды между инструментами</span>
+    </div>
+    <div class="command">
+      <b>/help</b>
+      <span>— справка по всем командам</span>
+    </div>
+
+    <a class="btn" href="https://vk.ru/im?sel=-243501030">Открыть чат с ботом</a>
+
+    <p class="note">Спред-Лаборатория | парный трейдинг</p>
   </div>
-  <p class="tagline">Парный трейдинг: скринер коинтегрированных пар, спреды МосБиржи и форекса, бэктест и аудит связок нейросетью.</p>
 
-  <div class="section-title">Что умеет бот</div>
-  <div class="cmd"><b>связка</b><span>сборка спреда: «+SBER -GAZP» одной строкой, выравнивание по лотам</span></div>
-  <div class="cmd"><b>пары</b><span>скринер коинтегрированных пар МосБиржи</span></div>
-  <div class="cmd"><b>цена SBER</b><span>цена и свечи по любому тикеру МосБиржи</span></div>
-  <div class="cmd"><b>бэктест 90</b><span>проверка связки за 90 дней по дневным свечам</span></div>
-  <div class="cmd"><b>аудит</b><span>аудит связки нейросетью: риски, сценарии, сильные стороны</span></div>
-  <div class="cmd"><b>GSR</b><span>мониторинг золото/серебро с алертами по вашим порогам</span></div>
-
-  <a class="cta" href="https://vk.me/club243501030">Открыть чат с ботом</a>
-  <p class="hint">Откроется чат с ботом «Спред-Лаборатория».<br>Нажми «Начать» — появится меню со всеми кнопками.</p>
-
-  <div class="footer">Спред-Лаборатория · не является индивидуальной инвестиционной рекомендацией</div>
-</div>
+  <!-- VK Bridge: обязательно для работы мини-приложения внутри VK -->
+  <script src="https://unpkg.com/@vkontakte/vk-bridge/dist/browser.min.js" crossorigin="anonymous"></script>
+  <script>
+    if (window.vkBridge) {
+      vkBridge.subscribe(function () {});
+      vkBridge.send("VKWebAppInit");
+    }
+  </script>
 </body>
 </html>
